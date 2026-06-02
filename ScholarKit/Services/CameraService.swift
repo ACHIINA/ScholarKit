@@ -2,6 +2,7 @@ import AVFoundation
 import UIKit
 import Combine
 import Vision
+import SwiftUI
 
 @MainActor
 class CameraService: NSObject, ObservableObject {
