@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScholarKit UI Redesign Plan</title>
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #667085;
+      --line: #d8dee8;
+      --paper: #f7f8fb;
+      --panel: #ffffff;
+      --navy: #172554;
+      --blue: #2563eb;
+      --teal: #0f766e;
+      --amber: #b45309;
+      --rose: #be123c;
+      --violet: #6d28d9;
+      --shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65;
+    }
+
+    a { color: var(--blue); }
+
+    .hero {
+      min-height: 54vh;
+      display: grid;
+      align-items: end;
+      padding: 56px 22px 34px;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(10, 18, 36, 0.92), rgba(10, 18, 36, 0.62), rgba(10, 18, 36, 0.3)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700'%3E%3Crect width='1200' height='700' fill='%2323344f'/%3E%3Cg opacity='.55'%3E%3Crect x='86' y='82' width='250' height='410' rx='10' fill='%23f8fafc'/%3E%3Crect x='370' y='120' width='190' height='330' rx='8' fill='%23e0e7ff'/%3E%3Crect x='594' y='88' width='290' height='388' rx='10' fill='%23ccfbf1'/%3E%3Crect x='914' y='132' width='178' height='320' rx='8' fill='%23ffedd5'/%3E%3Cline x1='80' y1='526' x2='1110' y2='526' stroke='%23ffffff' stroke-width='18'/%3E%3C/g%3E%3Cg opacity='.25' stroke='%23ffffff' stroke-width='2'%3E%3Cpath d='M120 190h170M120 238h160M120 286h150M400 202h130M400 250h112M630 178h210M630 226h190M630 274h205M944 214h110M944 262h94'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-inner, main {
+      width: min(1120px, calc(100vw - 36px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #a7f3d0;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 780px;
+      font-size: clamp(38px, 7vw, 82px);
+      line-height: .96;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 18px 0 0;
+      font-size: 18px;
+      color: rgba(255, 255, 255, .84);
+    }
+
+    main {
+      padding: 32px 0 72px;
+    }
+
+    section {
+      margin-top: 34px;
+      padding: 30px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    section.flat {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 26px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    p { margin: 0 0 14px; }
+
+    .lead {
+      max-width: 820px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .two {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tile {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .tile strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+
+    .tile p, .tile li {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+    }
+
+    li + li { margin-top: 6px; }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--teal);
+    }
+
+    .wireframes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 18px;
+    }
+
+    .phone {
+      max-width: 390px;
+      min-height: 720px;
+      margin: 0 auto;
+      padding: 14px;
+      border: 1px solid #c8d0dc;
+      border-radius: 34px;
+      background: #101827;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, .18);
+    }
+
+    .screen {
+      height: 692px;
+      overflow: hidden;
+      border-radius: 24px;
+      background: #f8fafc;
+      border: 1px solid rgba(255,255,255,.18);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen-head {
+      padding: 18px 18px 8px;
+      background: #f8fafc;
+    }
+
+    .screen-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .screen-title b {
+      font-size: 25px;
+      line-height: 1.1;
+    }
+
+    .icon-button {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 17px;
+      color: var(--navy);
+      background: #e9eef8;
+      font-weight: 800;
+    }
+
+    .mini-tabs {
+      display: flex;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .mini-tabs span {
+      white-space: nowrap;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #344054;
+      background: #edf2f7;
+    }
+
+    .mini-tabs .active {
+      color: white;
+      background: var(--navy);
+    }
+
+    .screen-body {
+      flex: 1;
+      overflow: hidden;
+      padding: 12px 18px 0;
+    }
+
+    .today-band {
+      padding: 14px;
+      border-radius: 8px;
+      color: white;
+      background: linear-gradient(135deg, #172554, #0f766e);
+    }
+
+    .today-band small {
+      color: rgba(255,255,255,.75);
+      font-weight: 700;
+    }
+
+    .today-band strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 19px;
+      line-height: 1.25;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .quick {
+      min-height: 64px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 8px 4px;
+      border: 1px solid #dbe3ef;
+      border-radius: 8px;
+      background: white;
+      font-size: 11px;
+      color: #344054;
+      font-weight: 700;
+    }
+
+    .quick i {
+      display: block;
+      margin-bottom: 2px;
+      font-style: normal;
+      font-size: 18px;
+      color: var(--blue);
+    }
+
+    .list-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 16px 0 8px;
+      font-size: 13px;
+      color: #344054;
+      font-weight: 800;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 4px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      min-height: 58px;
+      padding: 9px 0;
+      border-bottom: 1px solid #e6ebf2;
+    }
+
+    .bar { align-self: stretch; border-radius: 4px; background: var(--blue); }
+    .bar.teal { background: var(--teal); }
+    .bar.amber { background: var(--amber); }
+    .bar.rose { background: var(--rose); }
+
+    .row b {
+      display: block;
+      font-size: 14px;
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+
+    .row small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.25;
+    }
+
+    .badge {
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .search {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: #e9eef5;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .doc-card {
+      padding: 12px 0;
+      border-bottom: 1px solid #e6ebf2;
+    }
+
+    .doc-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .doc-top b {
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .meta span {
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #edf2f7;
+      color: #475467;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .action {
+      padding: 8px 6px;
+      border-radius: 8px;
+      text-align: center;
+      background: #eef6ff;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .bottom-tab {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      min-height: 58px;
+      padding: 6px 8px 8px;
+      border-top: 1px solid #e0e7ef;
+      background: rgba(255,255,255,.96);
+    }
+
+    .bottom-tab span {
+      display: grid;
+      place-items: center;
+      color: #667085;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .bottom-tab .active {
+      color: var(--blue);
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .flow div {
+      min-height: 88px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .flow b {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--navy);
+    }
+
+    .flow span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .swatch {
+      min-height: 88px;
+      padding: 10px;
+      border-radius: 8px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .swatch small {
+      color: rgba(255,255,255,.76);
+      font-weight: 700;
+    }
+
+    .ink { background: var(--ink); }
+    .navy { background: var(--navy); }
+    .blue { background: var(--blue); }
+    .teal { background: var(--teal); }
+    .amber { background: var(--amber); }
+    .rose { background: var(--rose); }
+
+    .priority {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .priority b {
+      color: var(--navy);
+    }
+
+    .priority p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .grid, .grid.two, .wireframes, .flow, .palette {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 22px;
+      }
+
+      .priority {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">ScholarKit UI Redesign</p>
+      <h1>研究を進めるためのアプリに戻す。</h1>
+      <p>現在のScholarKitは機能の量は十分。ただし画面が「機能一覧」に寄りすぎて、大学院生が次に何をすればいいかが弱い。新UIでは、ホームを研究コックピットにし、資料を中心にノート・タスク・AIを接続する。</p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <span class="status">推奨方針</span>
+      <h2>案A + 案Bのハイブリッド</h2>
+      <p class="lead">ホームは「今日の研究」、資料画面は「文献管理ツール」、AIは独立タブではなく各作業の横に置く。これで、今の標準SwiftUI感を減らしつつ、実用性を一段上げる。</p>
+      <div class="grid">
+        <div class="tile">
+          <strong>1. ホームを追加</strong>
+          <p>締切、最近の資料、未完了タスク、書きかけノートを一画面で確認。アプリ起動直後に研究の状況がわかる。</p>
+        </div>
+        <div class="tile">
+          <strong>2. AI Hubを解体</strong>
+          <p>AI機能は「資料から年表」「ノートを要約」「ファイル名提案」のように、文脈内アクションとして配置する。</p>
+        </div>
+        <div class="tile">
+          <strong>3. 資料画面を強化</strong>
+          <p>保管庫をただのリストから、著者・年・種別・タグで読む研究データベースへ寄せる。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>新しいタブ構成</h2>
+      <p class="lead">今の「保管庫 / タスク / ノート / カメラ / AI Hub」は機能名の羅列。新UIでは作業単位に寄せる。</p>
+      <div class="grid">
+        <div class="tile">
+          <strong>ホーム</strong>
+          <p>今日の締切、次の作業、最近動いた資料、クイック作成。</p>
+        </div>
+        <div class="tile">
+          <strong>資料</strong>
+          <p>保管庫、本棚、PDF、OCR結果。研究素材の中心。</p>
+        </div>
+        <div class="tile">
+          <strong>ノート</strong>
+          <p>テキストメモ、音声メモ、草稿、タグ付きメモ。</p>
+        </div>
+        <div class="tile">
+          <strong>進行</strong>
+          <p>プロジェクト、タスク、カレンダー、締切。</p>
+        </div>
+        <div class="tile">
+          <strong>取込</strong>
+          <p>カメラ、スキャン、書籍解析、ファイル追加。現場用の入口。</p>
+        </div>
+        <div class="tile">
+          <strong>設定は歯車へ</strong>
+          <p>Claude APIキー、図書館URL、外観などはホーム右上に集約。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="flat">
+      <h2>画面ワイヤーフレーム</h2>
+      <p class="lead">この2画面を先に作ると、アプリ全体の印象がかなり変わる。ホームで状況を見せ、資料画面で研究素材を扱いやすくする。</p>
+      <div class="wireframes">
+        <div>
+          <div class="phone">
+            <div class="screen">
+              <div class="screen-head">
+                <div class="screen-title">
+                  <b>今日の研究</b>
+                  <span class="icon-button">⚙</span>
+                </div>
+                <div class="mini-tabs">
+                  <span class="active">今日</span>
+                  <span>今週</span>
+                  <span>未整理</span>
+                  <span>AI待ち</span>
+                </div>
+              </div>
+              <div class="screen-body">
+                <div class="today-band">
+                  <small>次に進める</small>
+                  <strong>修論 第2章の先行研究メモを3件整理</strong>
+                </div>
+                <div class="quick-grid">
+                  <div class="quick"><i>＋</i>資料</div>
+                  <div class="quick"><i>✎</i>メモ</div>
+                  <div class="quick"><i>▣</i>スキャン</div>
+                  <div class="quick"><i>✦</i>AI</div>
+                </div>
+                <div class="list-title"><span>締切とタスク</span><span>3件</span></div>
+                <div class="row">
+                  <span class="bar rose"></span>
+                  <div><b>投稿論文アブスト修正</b><small>今日 18:00 / 高</small></div>
+                  <span class="badge">急</span>
+                </div>
+                <div class="row">
+                  <span class="bar amber"></span>
+                  <div><b>統計検定 過去問</b><small>明日 / 中</small></div>
+                  <span class="badge">学習</span>
+                </div>
+                <div class="list-title"><span>最近の資料</span><span>見る</span></div>
+                <div class="row">
+                  <span class="bar"></span>
+                  <div><b>Putnam 1993 Making Democracy Work.pdf</b><small>先行研究 / 政治社会学</small></div>
+                  <span class="badge">PDF</span>
+                </div>
+                <div class="row">
+                  <span class="bar teal"></span>
+                  <div><b>聞き取り調査 0522</b><small>音声メモ / 未整理</small></div>
+                  <span class="badge">録音</span>
+                </div>
+              </div>
+              <div class="bottom-tab">
+                <span class="active">⌂<br>ホーム</span>
+                <span>▤<br>資料</span>
+                <span>✎<br>ノート</span>
+                <span>◷<br>進行</span>
+                <span>▣<br>取込</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="phone">
+            <div class="screen">
+              <div class="screen-head">
+                <div class="screen-title">
+                  <b>資料</b>
+                  <span class="icon-button">＋</span>
+                </div>
+                <div class="search">検索：タイトル・著者・タグ・本文</div>
+                <div class="mini-tabs" style="margin-top:10px">
+                  <span class="active">すべて</span>
+                  <span>先行研究</span>
+                  <span>一次資料</span>
+                  <span>本棚</span>
+                  <span>未整理</span>
+                </div>
+              </div>
+              <div class="screen-body">
+                <div class="doc-card">
+                  <div class="doc-top">
+                    <b>Making Democracy Work</b>
+                    <span class="badge">1993</span>
+                  </div>
+                  <div class="meta">
+                    <span>Putnam</span><span>先行研究</span><span>#市民社会</span><span>PDF</span>
+                  </div>
+                  <div class="actions">
+                    <div class="action">要約</div>
+                    <div class="action">年表化</div>
+                    <div class="action">ノート</div>
+                  </div>
+                </div>
+                <div class="doc-card">
+                  <div class="doc-top">
+                    <b>地方紙スクラップ 1978-1982</b>
+                    <span class="badge">一次</span>
+                  </div>
+                  <div class="meta">
+                    <span>新聞</span><span>#地域政治</span><span>OCR済</span>
+                  </div>
+                  <div class="actions">
+                    <div class="action">OCR確認</div>
+                    <div class="action">人物抽出</div>
+                    <div class="action">タスク</div>
+                  </div>
+                </div>
+                <div class="doc-card">
+                  <div class="doc-top">
+                    <b>図書館撮影セッション 0521</b>
+                    <span class="badge">12枚</span>
+                  </div>
+                  <div class="meta">
+                    <span>スキャン</span><span>未整理</span><span>画像</span>
+                  </div>
+                  <div class="actions">
+                    <div class="action">保存先</div>
+                    <div class="action">AI命名</div>
+                    <div class="action">共有</div>
+                  </div>
+                </div>
+              </div>
+              <div class="bottom-tab">
+                <span>⌂<br>ホーム</span>
+                <span class="active">▤<br>資料</span>
+                <span>✎<br>ノート</span>
+                <span>◷<br>進行</span>
+                <span>▣<br>取込</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>AI機能の置き換え</h2>
+      <p class="lead">AI Hubに機能を集めるより、利用者が見ている対象に合わせてAIボタンを出す方が自然。AIを「場所」ではなく「操作」にする。</p>
+      <div class="grid two">
+        <div class="tile">
+          <strong>資料詳細</strong>
+          <ul>
+            <li>このPDFを要約</li>
+            <li>年表イベントを抽出</li>
+            <li>人物・組織を抽出</li>
+            <li>ファイル名を整える</li>
+          </ul>
+        </div>
+        <div class="tile">
+          <strong>ノート詳細</strong>
+          <ul>
+            <li>論点を整理</li>
+            <li>見出しを作る</li>
+            <li>文章を添削</li>
+            <li>タスクに分解</li>
+          </ul>
+        </div>
+        <div class="tile">
+          <strong>進行画面</strong>
+          <ul>
+            <li>締切から逆算</li>
+            <li>今週の計画を作る</li>
+            <li>詰まりポイントを質問</li>
+          </ul>
+        </div>
+        <div class="tile">
+          <strong>取込画面</strong>
+          <ul>
+            <li>OCR結果を整形</li>
+            <li>本棚写真から書誌作成</li>
+            <li>撮影セッションを資料化</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>ビジュアル方針</h2>
+      <p class="lead">パステルの機能カードを減らし、研究机・文献管理・業務ツール寄りにする。派手さではなく、読みやすさと作業の速さで勝つ。</p>
+      <div class="palette">
+        <div class="swatch ink">Ink<small>#111827</small></div>
+        <div class="swatch navy">Navy<small>#172554</small></div>
+        <div class="swatch blue">Blue<small>#2563EB</small></div>
+        <div class="swatch teal">Teal<small>#0F766E</small></div>
+        <div class="swatch amber">Amber<small>#B45309</small></div>
+        <div class="swatch rose">Rose<small>#BE123C</small></div>
+      </div>
+      <div class="grid two">
+        <div class="tile">
+          <strong>やめる</strong>
+          <p>全画面カード多用、AI Hubの機能一覧、淡い青紫だけの配色、説明文が多い空状態。</p>
+        </div>
+        <div class="tile">
+          <strong>採用する</strong>
+          <p>高密度リスト、チップ型メタ情報、文脈内AIアクション、ホームの状況カード、資料中心の導線。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>実装順</h2>
+      <p class="lead">いきなり全部変えるより、印象が大きく変わる順に進める。</p>
+      <div class="priority">
+        <b>Phase 1</b>
+        <p>ContentViewのタブを `ホーム / 資料 / ノート / 進行 / 取込` に変更し、HomeViewを新規作成する。</p>
+      </div>
+      <div class="priority">
+        <b>Phase 2</b>
+        <p>ArchiveViewを「資料」画面に改名または拡張し、資料リストの密度・チップ・文脈内AIアクションを追加する。</p>
+      </div>
+      <div class="priority">
+        <b>Phase 3</b>
+        <p>AIHubViewを段階的に削除し、Timeline・Rename・Support・Bookshelfへの導線を各文脈へ移す。</p>
+      </div>
+      <div class="priority">
+        <b>Phase 4</b>
+        <p>CameraViewを「取込」画面として再設計し、スキャン後の保存先選択とOCR確認を目立たせる。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>SwiftUI実装メモ</h2>
+      <div class="flow">
+        <div><b>AppTab enum</b><span>タブ名・アイコン・タイトルを型で管理する。</span></div>
+        <div><b>HomeView</b><span>@Queryでタスク、資料、メモを読む。</span></div>
+        <div><b>ResearchListRow</b><span>資料・メモ・タスクで共通化しすぎず、見た目の規則だけ合わせる。</span></div>
+        <div><b>ContextAIAction</b><span>AI操作はボタン群として各詳細画面へ配置。</span></div>
+        <div><b>DesignSystem</b><span>色、チップ、行、セクション見出しを追加。</span></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
